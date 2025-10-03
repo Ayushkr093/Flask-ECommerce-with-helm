@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Server Error - MicroStore</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Plus+Jakarta+Sans:wght@600;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            /* --- Material 3 Light Theme Token System --- */
+            --md-sys-color-primary-hsl: 221 83% 53%;
+            --md-sys-color-on-primary-hsl: 0 0% 100%;
+            --md-sys-color-error-container-hsl: 12 100% 93%;
+            --md-sys-color-on-error-container-hsl: 10 93% 24%;
+
+            --md-sys-color-surface-container-lowest-hsl: 0 0% 100%;
+            --md-sys-color-surface-container-low-hsl: 220 16% 96%;
+            --md-sys-color-on-surface-hsl: 220 10% 11%;
+            --md-sys-color-on-surface-variant-hsl: 220 9% 30%;
+            
+            --md-sys-color-outline-variant-hsl: 220 13% 87%;
+
+            /* --- Shape, Typography & Animation Tokens --- */
+            --font-sans: 'Inter', sans-serif;
+            --font-display: 'Plus Jakarta Sans', sans-serif;
+            --radius-large: 16px;
+            --radius-full: 999px;
+            --anim-duration: 500ms;
+            --anim-easing: cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* --- Animations & Transitions --- */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* --- Accessibility --- */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 1ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 1ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+        /* --- Base & Typography Styles --- */
+        html, body { height: 100%; }
+        body {
+            background-color: hsl(var(--md-sys-color-surface-container-lowest-hsl));
+            color: hsl(var(--md-sys-color-on-surface-hsl));
+            font-family: var(--font-sans);
+            display: flex;
+            flex-direction: column;
+        }
+        main { flex: 1; }
+        .display-large { font-family: var(--font-display); font-size: clamp(6rem, 20vw, 10rem); font-weight: 800; line-height: 1; }
+        .title-large { font-family: var(--font-display); font-size: 2.5rem; font-weight: 700; }
+        .body-large { font-size: 1.125rem; line-height: 1.5; color: hsl(var(--md-sys-color-on-surface-variant-hsl)); max-width: 600px; margin: 1rem auto 0 auto; }
+
+        /* --- Navigation --- */
+        .navbar {
+            background-color: hsla(var(--md-sys-color-surface-container-lowest-hsl), 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid hsl(var(--md-sys-color-outline-variant-hsl));
+        }
+        .navbar-brand { font-family: var(--font-display); font-weight: 700; }
+
+        /* --- Content Card --- */
+        .content-card {
+            background-color: hsl(var(--md-sys-color-surface-container-low-hsl));
+            border-radius: var(--radius-large);
+            border: 1px solid hsl(var(--md-sys-color-outline-variant-hsl));
+            opacity: 0;
+            padding: 3rem 1.5rem;
+        }
+        .content-card.is-visible { animation: fadeInUp var(--anim-duration) var(--anim-easing) forwards; }
+        
+        .error-highlight {
+            color: hsl(var(--md-sys-color-on-error-container-hsl));
+        }
+
+        /* --- Buttons --- */
+        .btn { font-family: var(--font-display); font-weight: 600; padding: 0.75rem 1.5rem; border-radius: var(--radius-full); border: none; transition: all 0.2s ease; position: relative; overflow: hidden; }
+        .btn-primary { background-color: hsl(var(--md-sys-color-primary-hsl)); color: hsl(var(--md-sys-color-on-primary-hsl)); }
+        .btn-primary:hover:not(:disabled) { box-shadow: 0 4px 12px -4px hsla(var(--md-sys-color-primary-hsl), 0.5); transform: translateY(-2px); }
+        .ripple { position: absolute; border-radius: 50%; background-color: rgba(255, 255, 255, 0.6); transform: scale(0); animation: ripple 600ms linear; pointer-events: none; }
+        @keyframes ripple { to { transform: scale(4); opacity: 0; } }
+        
+        /* --- Footer --- */
+        .page-footer {
+            background-color: hsl(var(--md-sys-color-surface-container-low-hsl));
+            border-top: 1px solid hsl(var(--md-sys-color-outline-variant-hsl));
+            color: hsl(var(--md-sys-color-on-surface-variant-hsl));
+            padding-block: 1.5rem;
+            font-size: 0.875rem;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="{{ url_for('index') }}"><i class="fas fa-store me-2"></i>MicroStore</a>
+        </div>
+    </nav>
+
+    <main class="container d-flex align-items-center py-5">
+        <div class="row justify-content-center w-100">
+            <div class="col-md-10 text-center">
+                <div class="content-card">
+                    <h1 class="display-large error-highlight">500</h1>
+                    <h2 class="title-large mt-3">Internal Server Error</h2>
+                    <p class="body-large">We're sorry, but something went wrong on our end. Our technical team has been notified and is working to resolve the issue.</p>
+                    <a href="{{ url_for('index') }}" class="btn btn-primary btn-lg mt-4"><i class="fas fa-home me-2"></i> Go to Homepage</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="page-footer">
+        <div class="container text-center text-md-start">
+            <p class="mb-0">&copy; {{ current_year }} MicroStore. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // Animate main card into view
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        const card = document.querySelector('.content-card');
+        if (card) {
+            observer.observe(card);
+        }
+
+        // Button Ripple Effect
+        function createRipple(event) {
+            const button = event.currentTarget;
+            const circle = document.createElement("span");
+            const diameter = Math.max(button.clientWidth, button.clientHeight);
+            const radius = diameter / 2;
+            circle.style.width = circle.style.height = `${diameter}px`;
+            circle.style.left = `${event.clientX - button.offsetLeft - radius}px`;
+            circle.style.top = `${event.clientY - button.offsetTop - radius}px`;
+            circle.classList.add("ripple");
+            const ripple = button.querySelector(".ripple");
+            if (ripple) ripple.remove();
+            button.appendChild(circle);
+        }
+        document.querySelectorAll(".btn").forEach(button => button.addEventListener("click", createRipple));
+    });
+    </script>
+</body>
+</html>

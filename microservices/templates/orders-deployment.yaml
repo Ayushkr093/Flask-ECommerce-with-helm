@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orders-service
+  namespace: {{ .Values.namespace }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: orders-service
+  template:
+    metadata:
+      labels:
+        app: orders-service
+    spec:
+      containers:
+      - name: orders-service
+        image: {{ .Values.orders_service.image }}
+        ports:
+        - containerPort: {{ .Values.orders_service.containerPort }}
+        env:
+        - name: MYSQL_HOST
+          value: mysql
+        - name: MYSQL_USER
+          value: root
+        - name: MYSQL_PASSWORD
+          value: {{ .Values.mysql.rootPassword }}
+        - name: MYSQL_DB
+          value: {{ .Values.mysql.database }}
+        - name: USERS_SERVICE_URL
+          value: "http://users-service:80"
+        - name: PRODUCTS_SERVICE_URL
+          value: "http://products-service:80"

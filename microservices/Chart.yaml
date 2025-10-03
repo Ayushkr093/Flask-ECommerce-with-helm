@@ -1,0 +1,4 @@
+apiVersion: v2
+name: flask-ecommerce
+description: Helm chart for Flask E-Commerce Microservices
+version: 0.1.0

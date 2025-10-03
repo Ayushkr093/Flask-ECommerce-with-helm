@@ -1,0 +1,28 @@
+namespace: flask-ecommerce
+replicaCount: 1
+
+mysql:
+  image: mysql:8.0
+  rootPassword: password
+  database: microservices
+  containerPort: 3306
+
+storefront_service:
+  image: ayushkr08/storefront:latest
+  containerPort: 80
+
+users_service:
+  image: ayushkr08/users:latest
+  containerPort: 80
+
+products_service:
+  image: ayushkr08/products:latest
+  containerPort: 80
+
+orders_service:
+  image: ayushkr08/orders:latest
+  containerPort: 80
+
+metrics_service:
+  image: ayushkr08/metrics:latest
+  containerPort: 80

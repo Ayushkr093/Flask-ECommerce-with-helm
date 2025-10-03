@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - MicroStore</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+
+    <meta name="view-transition" content="same-origin" />
+
+    <style>
+        :root {
+            /* --- Material 3 Light Theme Token System --- */
+            --md-sys-color-primary-hsl: 221 83% 53%;
+            --md-sys-color-on-primary-hsl: 0 0% 100%;
+            --md-sys-color-secondary-container-hsl: 220 16% 94%;
+            --md-sys-color-on-secondary-container-hsl: 220 9% 30%;
+            --md-sys-color-error-container-hsl: 12 100% 93%;
+            --md-sys-color-on-error-container-hsl: 10 93% 24%;
+
+            --md-sys-color-surface-container-lowest-hsl: 0 0% 100%;
+            --md-sys-color-surface-container-low-hsl: 220 16% 96%;
+            --md-sys-color-on-surface-hsl: 220 10% 11%;
+            --md-sys-color-on-surface-variant-hsl: 220 9% 30%;
+            
+            --md-sys-color-outline-variant-hsl: 220 13% 87%;
+
+            /* --- Shape, Typography & Animation Tokens --- */
+            --font-sans: 'Inter', sans-serif;
+            --font-display: 'Plus Jakarta Sans', sans-serif;
+            --font-mono: 'Roboto Mono', monospace;
+            --radius-medium: 12px;
+            --radius-large: 16px;
+            --radius-full: 999px;
+            --anim-duration: 500ms;
+            --anim-easing: cubic-bezier(0.25, 1, 0.5, 1);
+            --navbar-height: 70px;
+        }
+
+        /* --- Animations & Transitions --- */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* --- Accessibility --- */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 1ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 1ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+        /* --- Base & Typography Styles --- */
+        body {
+            background-color: hsl(var(--md-sys-color-surface-container-lowest-hsl));
+            color: hsl(var(--md-sys-color-on-surface-hsl));
+            font-family: var(--font-sans);
+            padding-top: var(--navbar-height);
+        }
+        .title-large { font-family: var(--font-display); font-size: 1.75rem; font-weight: 700; }
+        .title-medium { font-family: var(--font-display); font-size: 1.125rem; font-weight: 600; }
+        .body-medium { font-size: 0.875rem; line-height: 1.4; color: hsl(var(--md-sys-color-on-surface-variant-hsl)); }
+        .label-large { font-size: 0.875rem; font-weight: 500; }
+        .font-mono { font-family: var(--font-mono); }
+        
+        .page-header { padding-block-end: 1rem; border-block-end: 1px solid hsl(var(--md-sys-color-outline-variant-hsl)); }
+
+        /* --- Navigation --- */
+        .navbar {
+            background-color: hsla(var(--md-sys-color-surface-container-lowest-hsl), 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid hsl(var(--md-sys-color-outline-variant-hsl));
+            min-height: var(--navbar-height);
+        }
+        .navbar-brand { font-family: var(--font-display); font-weight: 700; }
+
+        /* --- Content Cards --- */
+        .content-card {
+            background-color: hsl(var(--md-sys-color-surface-container-low-hsl));
+            border-radius: var(--radius-large);
+            border: 1px solid hsl(var(--md-sys-color-outline-variant-hsl));
+            opacity: 0; /* Initial state for animation */
+        }
+        .content-card.is-visible { animation: fadeInUp var(--anim-duration) var(--anim-easing) forwards; }
+        .content-card .card-header {
+            background: transparent;
+            border-bottom: 1px solid hsl(var(--md-sys-color-outline-variant-hsl));
+            padding: 1rem 1.5rem;
+        }
+        .payment-card.sticky-top { top: calc(var(--navbar-height) + 1.5rem); }
+
+        /* --- Form Elements --- */
+        .form-label { font-family: var(--font-display); font-weight: 600; margin-bottom: 0.5rem; }
+        .form-control, .form-select {
+            background-color: hsl(var(--md-sys-color-surface-container-lowest-hsl));
+            border: 1px solid hsl(var(--md-sys-color-outline-variant-hsl));
+            border-radius: var(--radius-medium);
+            padding: 0.75rem 1rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: hsl(var(--md-sys-color-primary-hsl));
+            box-shadow: 0 0 0 2px hsla(var(--md-sys-color-primary-hsl), 0.2);
+        }
+        .alert-danger {
+            background-color: hsl(var(--md-sys-color-error-container-hsl));
+            color: hsl(var(--md-sys-color-on-error-container-hsl));
+            border: 1px solid hsl(var(--md-sys-color-error-container-hsl));
+            border-radius: var(--radius-medium);
+        }
+
+        /* --- Table Styles --- */
+        .table { --bs-table-bg: transparent; --bs-table-border-color: hsl(var(--md-sys-color-outline-variant-hsl)); }
+        .table thead th {
+            color: hsl(var(--md-sys-color-on-surface-variant-hsl));
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-bottom-width: 1px;
+        }
+        .table tbody td { vertical-align: middle; }
+        .table tfoot tr { border-top: 2px solid hsl(var(--md-sys-color-on-surface-hsl)); }
+        .product-image-sm { width: 48px; height: 48px; object-fit: cover; border-radius: var(--radius-medium); }
+
+        /* --- Buttons --- */
+        .btn { font-family: var(--font-display); font-weight: 600; padding: 0.75rem 1.5rem; border-radius: var(--radius-full); border: none; transition: all 0.2s ease; position: relative; overflow: hidden; }
+        .btn-primary { background-color: hsl(var(--md-sys-color-primary-hsl)); color: hsl(var(--md-sys-color-on-primary-hsl)); }
+        .btn-primary:hover:not(:disabled) { box-shadow: 0 4px 12px -4px hsla(var(--md-sys-color-primary-hsl), 0.5); transform: translateY(-2px); }
+        .btn-secondary { background-color: hsl(var(--md-sys-color-secondary-container-hsl)); color: hsl(var(--md-sys-color-on-secondary-container-hsl)); }
+        .btn:disabled { background-color: hsla(var(--md-sys-color-on-surface-hsl), 0.12); color: hsla(var(--md-sys-color-on-surface-hsl), 0.38); }
+        
+        /* Ripple Effect */
+        .ripple { position: absolute; border-radius: 50%; background-color: rgba(255, 255, 255, 0.6); transform: scale(0); animation: ripple 600ms linear; pointer-events: none; }
+        @keyframes ripple { to { transform: scale(4); opacity: 0; } }
+
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="{{ url_for('index') }}"><i class="fas fa-store me-2"></i>MicroStore</a>
+        </div>
+    </nav>
+
+    <main class="container my-4">
+        <header class="page-header mb-4">
+            <h1 class="title-large">Checkout</h1>
+        </header>
+
+        <div class="row g-4 g-lg-5">
+            <div class="col-lg-7">
+                <div class="content-card">
+                    <div class="card-header">
+                        <h5 class="title-medium mb-0">Order Summary</h5>
+                    </div>
+                    <div class="card-body p-0">
+                        {% if cart_items %}
+                        <div class="table-responsive">
+                            <table class="table mb-0">
+                                <thead>
+                                    <tr>
+                                        <th class="ps-4">Product</th>
+                                        <th class="text-center">Qty</th>
+                                        <th class="text-end pe-4">Total</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for item in cart_items %}
+                                    <tr>
+                                        <td class="ps-4">
+                                            <div class="d-flex align-items-center">
+                                                <img src="{{ item.product.image_url or 'https://via.placeholder.com/64' }}" alt="{{ item.product.name }}" class="product-image-sm me-3">
+                                                <div>
+                                                    <strong class="d-block label-large">{{ item.product.name }}</strong>
+                                                    <small class="body-medium font-mono">${{ "%.2f"|format(item.product.price|float) }}</small>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="text-center font-mono">{{ item.quantity }}</td>
+                                        <td class="text-end font-mono pe-4"><strong>${{ "%.2f"|format(item.item_total|float) }}</strong></td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <td colspan="2" class="text-end title-medium"><strong>Grand Total:</strong></td>
+                                        <td class="text-end h5 mb-0 font-mono pe-4"><strong>${{ "%.2f"|format(total|float) }}</strong></td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                        {% else %}
+                        <div class="text-center p-5">
+                            <i class="fas fa-shopping-cart fa-3x text-secondary mb-3"></i>
+                            <h5 class="title-medium">Your cart is empty</h5>
+                            <p class="body-medium">Add products to your cart before checking out.</p>
+                            <a href="{{ url_for('index') }}" class="btn btn-primary mt-2">Continue Shopping</a>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                {% if cart_items %}
+                <div class="content-card payment-card sticky-top">
+                    <div class="card-header">
+                        <h5 class="title-medium mb-0"><i class="fas fa-credit-card me-2"></i>Payment Details</h5>
+                    </div>
+                    <div class="card-body p-4">
+                        <form method="POST" action="{{ url_for('checkout') }}" id="checkoutForm">
+                            <div class="mb-4">
+                                <label for="user_id" class="form-label">Select Customer Account</label>
+                                {% if users %}
+                                <select class="form-select label-large" id="user_id" name="user_id" required>
+                                    <option value="" disabled selected>Choose an account for this purchase...</option>
+                                    {% for user in users %}
+                                    <option value="{{ user.id }}" data-balance="{{ user.cash_balance|float }}">
+                                        {{ user.name }} (Balance: ${{ "%.2f"|format(user.cash_balance|float) }})
+                                    </option>
+                                    {% endfor %}
+                                </select>
+                                {% else %}
+                                <div class="alert alert-warning small"><i class="fas fa-exclamation-triangle me-1"></i> No customers available.</div>
+                                {% endif %}
+                            </div>
+                            <hr class="my-4">
+                            <div class="d-flex justify-content-between mb-3 title-medium"><strong>Order Total:</strong><strong class="font-mono">${{ "%.2f"|format(total|float) }}</strong></div>
+                            <div class="alert alert-danger small" id="balanceWarning" style="display: none;"><i class="fas fa-exclamation-triangle me-2"></i><strong>Insufficient Balance:</strong> This customer does not have enough funds.</div>
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-primary btn-lg" id="submitBtn" {% if not users %}disabled{% endif %}><i class="fas fa-lock me-2"></i> Place Order</button>
+                                <a href="{{ url_for('view_cart') }}" class="btn btn-secondary"><i class="fas fa-arrow-left me-2"></i> Back to Cart</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </main>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // --- Intersection Observer for Card Animations ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationDelay = `${index * 50}ms`;
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.content-card').forEach(card => observer.observe(card));
+        
+        // --- Button Ripple Effect ---
+        function createRipple(event) {
+            const button = event.currentTarget;
+            const circle = document.createElement("span");
+            const diameter = Math.max(button.clientWidth, button.clientHeight);
+            const radius = diameter / 2;
+            circle.style.width = circle.style.height = `${diameter}px`;
+            circle.style.left = `${event.clientX - button.offsetLeft - radius}px`;
+            circle.style.top = `${event.clientY - button.offsetTop - radius}px`;
+            circle.classList.add("ripple");
+            const ripple = button.querySelector(".ripple");
+            if (ripple) ripple.remove();
+            button.appendChild(circle);
+        }
+        document.querySelectorAll(".btn").forEach(button => button.addEventListener("click", createRipple));
+
+        // --- Checkout Page Specific Logic ---
+        const userSelect = document.querySelector('select[name="user_id"]');
+        const balanceWarning = document.getElementById('balanceWarning');
+        const submitBtn = document.getElementById('submitBtn');
+        const totalAmount = parseFloat("{{ total|float }}");
+
+        function validateBalance() {
+            if (!userSelect || !userSelect.value) {
+                submitBtn.disabled = true;
+                balanceWarning.style.display = 'none';
+                return;
+            }
+            const selectedOption = userSelect.options[userSelect.selectedIndex];
+            const userBalance = parseFloat(selectedOption.getAttribute('data-balance'));
+
+            if (userBalance < totalAmount) {
+                balanceWarning.style.display = 'block';
+                submitBtn.disabled = true;
+            } else {
+                balanceWarning.style.display = 'none';
+                submitBtn.disabled = false;
+            }
+        }
+
+        if (userSelect) {
+            userSelect.addEventListener('change', validateBalance);
+            
+            // Auto-select the first valid user on page load
+            if (!userSelect.value) {
+                for (let option of userSelect.options) {
+                    const balance = parseFloat(option.getAttribute('data-balance'));
+                    if (option.value && balance >= totalAmount) {
+                        userSelect.value = option.value;
+                        break;
+                    }
+                }
+            }
+            validateBalance();
+        }
+
+        const checkoutForm = document.getElementById('checkoutForm');
+        if (checkoutForm) {
+            checkoutForm.addEventListener('submit', function() {
+                if (submitBtn) {
+                    submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Processing...';
+                    submitBtn.disabled = true;
+                }
+            });
+        }
+    });
+    </script>
+</body>
+</html>

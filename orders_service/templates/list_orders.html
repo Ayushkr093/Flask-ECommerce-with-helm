@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orders Management - Admin Panel</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700&family=Roboto+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            /* --- Material 3 Light Theme Token System --- */
+            --md-sys-color-primary-hsl: 221 83% 53%;
+            --md-sys-color-on-primary-hsl: 0 0% 100%;
+            
+            --md-sys-color-success-hsl: 145 63% 42%;
+            --md-sys-color-success-container-hsl: 145 76% 91%;
+            --md-sys-color-on-success-container-hsl: 146 86% 16%;
+            --md-sys-color-warning-hsl: 45 93% 47%;
+            --md-sys-color-warning-container-hsl: 45 100% 90%;
+            --md-sys-color-on-warning-container-hsl: 42 100% 21%;
+            --md-sys-color-error-hsl: 3 82% 52%;
+            --md-sys-color-error-container-hsl: 12 100% 93%;
+            --md-sys-color-on-error-container-hsl: 10 93% 24%;
+
+            --md-sys-color-surface-container-lowest-hsl: 0 0% 100%;
+            --md-sys-color-surface-container-low-hsl: 220 16% 96%;
+            --md-sys-color-surface-container-hsl: 220 16% 94%;
+            --md-sys-color-surface-container-high-hsl: 220 16% 92%;
+            --md-sys-color-on-surface-hsl: 220 10% 11%;
+            --md-sys-color-on-surface-variant-hsl: 220 9% 30%;
+            
+            --md-sys-color-outline-variant-hsl: 220 13% 87%;
+
+            /* --- Shape, Typography & Animation Tokens --- */
+            --font-sans: 'Inter', sans-serif;
+            --font-display: 'Plus Jakarta Sans', sans-serif;
+            --font-mono: 'Roboto Mono', monospace;
+            --radius-medium: 12px;
+            --radius-large: 16px;
+            --radius-full: 999px;
+            --anim-duration: 500ms;
+            --anim-easing: cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* --- Animations --- */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* --- Base & Typography Styles --- */
+        body { background-color: hsl(var(--md-sys-color-surface-container-lowest-hsl)); color: hsl(var(--md-sys-color-on-surface-hsl)); font-family: var(--font-sans); }
+        .title-large { font-family: var(--font-display); font-size: 1.75rem; font-weight: 700; }
+        .body-medium { font-size: 0.875rem; line-height: 1.4; color: hsl(var(--md-sys-color-on-surface-variant-hsl)); }
+        .label-large { font-size: 0.875rem; font-weight: 500; }
+        .font-mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+        .page-header { padding-block-end: 1rem; border-block-end: 1px solid hsl(var(--md-sys-color-outline-variant-hsl)); }
+
+        /* --- Navigation --- */
+        .navbar { background-color: hsla(var(--md-sys-color-surface-container-lowest-hsl), 0.85); backdrop-filter: blur(10px); border-bottom: 1px solid hsl(var(--md-sys-color-outline-variant-hsl)); }
+        .navbar-brand { font-family: var(--font-display); font-weight: 700; }
+
+        /* --- Cards --- */
+        .stat-card {
+            background-color: hsl(var(--md-sys-color-surface-container-high-hsl));
+            border-radius: var(--radius-large);
+            opacity: 0;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .stat-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px -4px hsla(var(--md-sys-color-on-surface-hsl), 0.1); }
+        .stat-card.is-visible { animation: fadeInUp var(--anim-duration) var(--anim-easing) forwards; }
+        .stat-label { color: hsl(var(--md-sys-color-on-surface-variant-hsl)); font-weight: 500; }
+        .stat-value { font-family: var(--font-mono); font-size: 2rem; font-weight: 700; color: hsl(var(--md-sys-color-on-surface-hsl)); line-height: 1; }
+        .stat-card-icon { font-size: 1.25rem; color: hsl(var(--md-sys-color-on-surface-variant-hsl)); }
+        
+        .content-card {
+            background-color: hsl(var(--md-sys-color-surface-container-low-hsl));
+            border-radius: var(--radius-large);
+            border: 1px solid hsl(var(--md-sys-color-outline-variant-hsl));
+            opacity: 0;
+            overflow: hidden;
+        }
+        .content-card.is-visible { animation: fadeInUp var(--anim-duration) var(--anim-easing) forwards; }
+
+        /* --- Table --- */
+        .table { --bs-table-bg: transparent; --bs-table-border-color: hsl(var(--md-sys-color-outline-variant-hsl)); }
+        .table thead th { color: hsl(var(--md-sys-color-on-surface-variant-hsl)); font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; border-bottom-width: 1px; }
+        .table tbody tr { transition: background-color 0.2s ease; }
+        .table tbody tr:hover { background-color: hsl(var(--md-sys-color-surface-container-hsl)); }
+        .table tbody td { vertical-align: middle; }
+        .table tbody tr:last-child td { border-bottom: none; }
+        .customer-name { font-weight: 500; color: hsl(var(--md-sys-color-on-surface-hsl)); }
+        
+        /* --- Status Badges --- */
+        .status-badge { display: inline-flex; align-items: center; padding: 0.25rem 0.75rem; border-radius: var(--radius-full); font-weight: 500; font-size: 0.75rem; }
+        .status-badge .dot { width: 6px; height: 6px; border-radius: 50%; margin-inline-end: 0.5rem; }
+        .status-completed { background-color: hsl(var(--md-sys-color-success-container-hsl)); color: hsl(var(--md-sys-color-on-success-container-hsl)); }
+        .status-completed .dot { background-color: hsl(var(--md-sys-color-success-hsl)); }
+        .status-pending { background-color: hsl(var(--md-sys-color-warning-container-hsl)); color: hsl(var(--md-sys-color-on-warning-container-hsl)); }
+        .status-pending .dot { background-color: hsl(var(--md-sys-color-warning-hsl)); }
+        .status-cancelled { background-color: hsl(var(--md-sys-color-error-container-hsl)); color: hsl(var(--md-sys-color-on-error-container-hsl)); }
+        .status-cancelled .dot { background-color: hsl(var(--md-sys-color-error-hsl)); }
+
+        /* --- Buttons --- */
+        .btn { font-family: var(--font-display); font-weight: 600; padding: 0.75rem 1.5rem; border-radius: var(--radius-full); border: none; transition: all 0.2s ease; position: relative; overflow: hidden; }
+        .btn-primary { background-color: hsl(var(--md-sys-color-primary-hsl)); color: hsl(var(--md-sys-color-on-primary-hsl)); }
+        .btn-primary:hover:not(:disabled) { box-shadow: 0 4px 12px -4px hsla(var(--md-sys-color-primary-hsl), 0.5); transform: translateY(-2px); }
+        .btn-icon { background: transparent; color: hsl(var(--md-sys-color-on-surface-variant-hsl)); border-radius: 50%; width: 40px; height: 40px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+        .btn-icon:hover { background-color: hsla(var(--md-sys-color-on-surface-hsl), 0.08); }
+        .btn-icon.btn-destructive:hover { background-color: hsl(var(--md-sys-color-error-container-hsl)); color: hsl(var(--md-sys-color-on-error-container-hsl)); }
+        .ripple { position: absolute; border-radius: 50%; background-color: rgba(255, 255, 255, 0.6); transform: scale(0); animation: ripple 600ms linear; pointer-events: none; }
+        @keyframes ripple { to { transform: scale(4); opacity: 0; } }
+
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="{{ url_for('list_orders') }}"><i class="fas fa-box-open me-2"></i>Order Management</a>
+        </div>
+    </nav>
+
+    <main class="container my-4 my-lg-5">
+        <header class="d-flex justify-content-between align-items-center mb-4 page-header">
+            <div>
+                <h1 class="title-large">Orders</h1>
+                <p class="body-medium mb-0">Browse and manage all customer orders.</p>
+            </div>
+            <a href="{{ url_for('create_order') }}" class="btn btn-primary">
+                <i class="fas fa-plus me-2"></i>New Order
+            </a>
+        </header>
+
+        {% if orders %}
+        <div class="row mb-4 g-4">
+            <div class="col-sm-6 col-lg-3">
+                <div class="stat-card p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <div class="stat-label">Total Orders</div>
+                        <i class="fas fa-shopping-cart stat-card-icon"></i>
+                    </div>
+                    <div class="stat-value">{{ orders|length }}</div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <div class="stat-card p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <div class="stat-label">Completed</div>
+                        <i class="fas fa-check-circle stat-card-icon"></i>
+                    </div>
+                    <div class="stat-value">{{ orders|selectattr('status','equalto','completed')|list|length }}</div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <div class="stat-card p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <div class="stat-label">Pending</div>
+                        <i class="fas fa-hourglass-half stat-card-icon"></i>
+                    </div>
+                    <div class="stat-value">{{ orders|selectattr('status','equalto','pending')|list|length }}</div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <div class="stat-card p-4">
+                     <div class="d-flex justify-content-between align-items-center mb-2">
+                        <div class="stat-label">Cancelled</div>
+                        <i class="fas fa-times-circle stat-card-icon"></i>
+                    </div>
+                    <div class="stat-value">{{ orders|selectattr('status','equalto','cancelled')|list|length }}</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-card">
+            <div class="table-responsive">
+                <table class="table mb-0">
+                    <thead>
+                        <tr>
+                            <th class="ps-4">Order ID</th>
+                            <th>Customer</th>
+                            <th>Product</th>
+                            <th>Total Price</th>
+                            <th class="text-center">Status</th>
+                            <th>Date</th>
+                            <th class="text-end pe-4">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for order in orders %}
+                        <tr>
+                            <td class="ps-4">
+                                <strong class="font-mono label-large">#{{ order.id }}</strong>
+                            </td>
+                            <td>
+                                <div class="customer-name label-large">{{ order.user_name or 'N/A' }}</div>
+                                <div class="body-medium">{{ order.user_email or 'No email' }}</div>
+                            </td>
+                            <td class="label-large">{{ order.product_name or 'N/A' }}</td>
+                            <td class="font-mono">${{ "%.2f"|format(order.total_price) }}</td>
+                            <td class="text-center">
+                                {% if order.status == 'completed' %}
+                                <span class="status-badge status-completed"><span class="dot"></span>Completed</span>
+                                {% elif order.status == 'pending' %}
+                                <span class="status-badge status-pending"><span class="dot"></span>Pending</span>
+                                {% else %}
+                                <span class="status-badge status-cancelled"><span class="dot"></span>Cancelled</span>
+                                {% endif %}
+                            </td>
+                            <td class="body-medium">
+                                {{ order.created_at.strftime('%b %d, %Y') if order.created_at else 'N/A' }}
+                            </td>
+                            <td class="text-end pe-3">
+                                <a href="{{ url_for('order_details', order_id=order.id) }}" class="btn btn-icon" title="View Details">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+                                {% if order.status != 'cancelled' %}
+                                <a href="{{ url_for('cancel_order', order_id=order.id) }}" class="btn btn-icon btn-destructive" title="Cancel Order" onclick="return confirm('Cancel order #{{ order.id }}?')">
+                                    <i class="fas fa-times"></i>
+                                </a>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        {% else %}
+        <div class="content-card">
+            <div class="text-center p-5">
+                <i class="fas fa-inbox fa-3x text-secondary mb-3"></i>
+                <h3 class="title-large">No Orders Found</h3>
+                <p class="body-medium">Get started by creating your first order.</p>
+                <a href="{{ url_for('create_order') }}" class="btn btn-primary mt-3">
+                    <i class="fas fa-plus me-2"></i>Create First Order
+                </a>
+            </div>
+        </div>
+        {% endif %}
+    </main>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // Animate cards into view
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationDelay = `${index * 50}ms`;
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.content-card, .stat-card').forEach(card => observer.observe(card));
+
+        // Button Ripple Effect
+        function createRipple(event) {
+            const button = event.currentTarget;
+            if (button.classList.contains('btn-icon')) return;
+            
+            const circle = document.createElement("span");
+            const diameter = Math.max(button.clientWidth, button.clientHeight);
+            const radius = diameter / 2;
+            circle.style.width = circle.style.height = `${diameter}px`;
+            circle.style.left = `${event.clientX - button.offsetLeft - radius}px`;
+            circle.style.top = `${event.clientY - button.offsetTop - radius}px`;
+            circle.classList.add("ripple");
+            const ripple = button.querySelector(".ripple");
+            if (ripple) ripple.remove();
+            button.appendChild(circle);
+        }
+        document.querySelectorAll(".btn").forEach(button => button.addEventListener("click", createRipple));
+    });
+    </script>
+</body>
+</html>
